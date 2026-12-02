@@ -1,0 +1,6 @@
+Get-ChildItem -File | ForEach-Object {
+     $newName = $_.Name -replace '\[.*?\]', ''
+     if ($_.Name -ne $newName) {
+         Rename-Item -LiteralPath $_.FullName -NewName $newName
+     }
+}
